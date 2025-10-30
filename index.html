@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YourChoice - Hottest Online Deals</title>
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- Permanent Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Permanent Font Link (Inter is a modern, clean font) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- EMBEDDED, PERMANENT CUSTOM CSS FOR THEME AND NEW WHATSAPP COLOR -->
+    <style>
+        /* Define a custom utility color for WhatsApp branding */
+        .text-whatsapp-green { color: #25D366; }
+        .hover\:text-whatsapp-green:hover { color: #25D366; }
+
+        /* Use Inter as the default font and a slightly darker overall background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Tailwind gray-50 */
+        }
+        
+        /* Custom class for the attractive, pill-shaped active tab (Desktop) */
+        .active-tab {
+            background-color: #047857; /* teal-700 */
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        /* Custom class for the active mobile tab */
+        .active-tab-mobile {
+            background-color: #e0f2f1; /* teal-100 */
+            color: #047857; /* teal-700 */
+            font-weight: 600;
+        }
+
+        /* Smooth transition for tab content */
+        .deal-panel {
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        /* Style for interactive cards */
+        .product-card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        /* Stronger shadow for the header */
+        header {
+            box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section (Sticky, clean white) -->
+    <header class="bg-white sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo and Site Title -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center space-x-3">
+                        <!-- Redesigned SVG Logo (Urgency Bolt) -->
+                        <img src="images/logo.jpg" alt="logo" width="50px">
+                        <span class="text-3xl font-extrabold text-gray-900 tracking-tight">Your<span class="text-teal-600">Choice</span></span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Tabs (Desktop) -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-2 p-2 bg-gray-100 rounded-full shadow-inner">
+                    <button class="nav-tab px-5 py-2 rounded-full text-sm font-medium transition duration-150" data-tab="fashion">Fashion</button>
+                    <button class="nav-tab px-5 py-2 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200" data-tab="groceries">Groceries</button>
+                    <button class="nav-tab px-5 py-2 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200" data-tab="electronics">Electronics</button>
+                    <button class="nav-tab px-5 py-2 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200" data-tab="beauty">Beauty</button>
+                    <button class="nav-tab px-5 py-2 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-200" data-tab="stationery">Stationery</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-teal-600 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-teal-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Hamburger Icon -->
+                        <svg id="hamburger-icon" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Close Icon (hidden by default) -->
+                        <svg id="close-icon" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- Mobile Menu (hidden by default) -->
+        <div class="sm:hidden hidden border-t border-gray-100" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button class="nav-tab-mobile block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700" data-tab="fashion">Fashion</button>
+                <button class="nav-tab-mobile block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-100" data-tab="groceries">Groceries</button>
+                <button class="nav-tab-mobile block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-100" data-tab="electronics">Electronics</button>
+                <button class="nav-tab-mobile block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-100" data-tab="beauty">Beauty</button>
+                <button class="nav-tab-mobile block w-full text-left px-3 py-2 rounded-lg text-base font-medium text-gray-700 hover:bg-gray-100" data-tab="stationery">Stationery</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <h1 class="text-4xl font-extrabold mb-8 text-gray-900 tracking-tight" id="deals-title">Today's Featured Deals</h1>
+
+        <!-- Deal Panels Container -->
+        <div>
+            <!-- All panels use the product-card class inside their content -->
+            <div id="fashion-deals" class="deal-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+
+            <div id="groceries-deals" class="deal-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+
+            <div id="electronics-deals" class="deal-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+
+            <div id="beauty-deals" class="deal-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+
+            <div id="stationery-deals" class="deal-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product cards will be injected here by JavaScript -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Social Media Links (Teal accents) -->
+            <div class="flex justify-center space-x-6 mb-8">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/share/17MxDj5qSL/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors">
+                    <span class="sr-only">Facebook</span>
+                    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/reel/DQJo9ngj41T/?igsh=b21uY2lsYWlsMTlt" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors">
+                    <span class="sr-only">Instagram</span>
+                    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2.085c-2.621 0-2.942.01-3.968.058-1.026.047-1.72.19-2.324.432-.619.247-1.144.59-1.666 1.113-.523.522-.867 1.047-1.114 1.665-.242.604-.385 1.3-.432 2.324C2.095 9.058 2.085 9.38 2.085 12c0 2.621.01 2.942.058 3.968.047 1.026.19 1.72.432 2.324.247.619.59 1.144 1.114 1.666.522.523 1.047.867 1.666 1.113.604.242 1.3.385 2.324.432 1.026.048 1.347.058 3.968.058s2.942-.01 3.968-.058c1.026-.047 1.72-.19 2.324-.432.619-.247 1.144-.59 1.666-1.113.523-.522.867-1.047 1.113-1.666.243-.604.385-1.3.432-2.324.048-1.026.058-1.347.058-3.968s-.01-2.942-.058-3.968c-.047-1.026-.19-1.72-.432-2.324-.247-.619-.59-1.144-1.113-1.666-.522-.523-1.047-.867-1.666-1.114-.604-.242-1.3-.385-2.324-.432C15.257 2.095 14.937 2.085 12.315 2.085zm0 1.944c2.573 0 2.877.01 3.887.056.98.045 1.503.18 1.87.318.423.156.7.346 1.016.662.315.316.506.593.662 1.016.315.316.506.593.662 1.016.137.368.272.89.318 1.87.046 1.01.056 1.314.056 3.887s-.01 2.877-.056 3.887c-.045.98-.18 1.503-.318 1.87-.156.423-.346.7-.662 1.016-.316.315-.593.506-1.016.662-.368.137-.89.272-1.87.318-1.01.046-1.314.056-3.887.056s-2.877-.01-3.887-.056c-.98-.045-1.503-.18-1.87-.318-.423-.156-.7-.346-1.016-.662-.316-.315-.593-.506-1.016-.662-.137-.368-.272-.89-.318-1.87-.046-1.01-.056-1.314-.056-3.887s.01-2.877.056-3.887c.045-.98.18-1.503.318-1.87.156-.423.346-.7.662-1.016.316-.315.593-.506 1.016-.662.368-.137.89-.272 1.87-.318 1.01-.046 1.314.056 3.887-.056zM12 7.02c-2.75 0-4.98 2.23-4.98 4.98s2.23 4.98 4.98 4.98 4.98-2.23 4.98-4.98-2.23-4.98-4.98-4.98zm0 8.015c-1.672 0-3.035-1.363-3.035-3.035S10.328 8.95 12 8.95s3.035 1.363 3.035 3.035-1.363 3.035-3.035 3.035zm4.902-8.24c0-.61.492-1.103 1.103-1.103s1.103.492 1.103 1.103-.492 1.103-1.103 1.103-1.103-.492-1.103-1.103z" clip-rule="evenodd" /></svg>
+                </a>
+                
+                <!-- WhatsApp -->
+                <a href="https://whatsapp.com/channel/0029VbBU59i2ER6gE7bcr43U" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-whatsapp-green transition-colors">
+                    <span class="sr-only">WhatsApp</span>
+                    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12.031 2c-5.524 0-10 4.476-10 10 0 1.772.463 3.447 1.259 4.908L2 22l5.09-1.34c1.42.782 3.033 1.258 4.946 1.258 5.524 0 10-4.476 10-10C22.031 6.476 17.555 2 12.031 2zm3.303 14.125c-.198.375-.58.749-.785.762-.124.007-.267-.042-.767-.233-1.18-.46-3.237-1.61-4.708-3.078-1.472-1.472-2.628-3.53-3.078-4.708-.19-.5-.24-.643-.232-.767.013-.205.387-.587.762-.785.375-.198.749-.408 1.125-.408.375 0 .585.124.818.618.232.494.383 1.205.419 1.316.035.111.05.244-.06.453-.111.209-.234.341-.453.56s-.46.368-.689.585c-.23.219-.488.476-.232.97.256.494.618 1.17 1.17 1.637.552.467 1.23.829 1.724 1.085.494.256.751.256.97.027.219-.229.351-.351.56-.462.209-.112.341-.097.453-.061.112.036.823.187 1.316.419.494.232.618.442.618.818 0 .376-.21.751-.408 1.126z"/>
+                    </svg>
+                </a>
+
+                <!-- YouTube -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors">
+                    <span class="sr-only">YouTube</span>
+                    <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0C.51 3.37.002 4.925.002 8.751v6.498c0 3.826.508 5.38 4.382 5.565 3.6.245 11.626.246 15.23 0 3.875-.184 4.382-1.739 4.382-5.565V8.751c0-3.826-.507-5.38-4.382-5.565zM9.545 15.568V7.932l6.23 3.818-6.23 3.818z" clip-rule="evenodd" /></svg>
+                </a>
+            </div>
+            <!-- Copyright -->
+            <div class="text-center">
+                <p class="text-gray-400 text-sm">&copy; 2025 YourChoice. Powered by Savings. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script>
+        // --- MOCK DATA ---
+        // Placeholder images are now themed with the main colors for better consistency
+        const mockDeals = {
+            fashion: [
+            {
+                id: 'f1',
+                name: 'Woman Chikan Embroidery Kurta',
+                imageUrl: 'images/kurta.jpg',
+                rating: 3.9,
+                price: '₹136/-',
+                oldPrice: '₹699/-',
+                dealLink: 'https://extp.in/iftmxB'
+            },
+            {
+                id: 'f2',
+                name: 'Woman Chikan Embroidery Kurta',
+                imageUrl: 'images/kurta2.jpg',
+                rating: 3.5,
+                price: '₹103/-',
+                oldPrice: '₹499/-',
+                dealLink: 'https://extp.in/KF6ut0'
+            },
+            {
+                id: 'f3',
+                name: 'Classy Elegent Woman Dress',
+                imageUrl: 'images/dress.jpg',
+                rating: 4.0,
+                price: '₹332/-',
+                oldPrice: '₹360/-',
+                dealLink: 'https://msho.in/ZQUB8N'
+            },
+            {
+                id: 'f4',
+                name: 'Aagyeyi Ensemble Kurti',
+                imageUrl: 'images/dress2.jpg',
+                rating: 3.8,
+                price: '₹333/-',
+                oldPrice: '₹353/-',
+                dealLink: 'https://msho.in/uRB5dC'
+            },
+            {
+                id: 'f5',
+                name: 'Adrika Sensational Kurti',
+                imageUrl: 'images/dress3.jpg',
+                rating: 3.9,
+                price: '₹370/-',
+                oldPrice: '₹399/-',
+                dealLink: 'https://msho.in/aVRI4K'
+            },
+            {
+                id: 'f6',
+                name: 'Woman Gown Brown Dress',
+                imageUrl: 'images/dress4.jpg',
+                rating: 4.0,
+                price: '₹261/-',
+                oldPrice: '₹1299/-',
+                dealLink: 'https://extp.in/vUDemB'
+            },
+            {
+                id: 'f7',
+                name: 'Woman Ethnic Dress',
+                imageUrl: 'images/dress5.jpg',
+                rating: 4.0,
+                price: '₹236/-',
+                oldPrice: '₹999/-',
+                dealLink: 'https://extp.in/TmBYV5'
+            },
+            {
+                id: 'f8',
+                name: 'Woman Fit And Flair Dress',
+                imageUrl: 'images/dress6.jpg',
+                rating: 4.2,
+                price: '₹254/-',
+                oldPrice: '₹1999/-',
+                dealLink: 'https://extp.in/BwkA5p'
+            },
+            {
+                id: 'f9',
+                name: 'Men Round Neck T-Shirt',
+                imageUrl: 'images/shirt.jpg',
+                rating: 3.8,
+                price: '₹173/-',
+                oldPrice: '₹214/-',
+                dealLink: 'https://msho.in/uFgZm4'
+            },
+            {
+                id: 'f10',
+                name: 'One Piece Men T-Shirt',
+                imageUrl: 'images/shirt1.jpg',
+                rating: 4.0,
+                price: '₹228/-',
+                oldPrice: '₹264/-',
+                dealLink: 'https://msho.in/6x99Vy'
+            },
+            {
+                id: 'f11',
+                name: 'Men Casual T-Shirt',
+                imageUrl: 'images/shirt2.jpg',
+                rating: 4.0,
+                price: '₹266/-',
+                oldPrice: '₹292/-',
+                dealLink: 'https://msho.in/klWVI8'
+            },
+            {
+                id: 'f12',
+                name: 'Men Striped Casual T-Shirt',
+                imageUrl: 'images/shirt3.jpg',
+                rating: 3.9,
+                price: '₹155/-',
+                oldPrice: '₹999/-',
+                dealLink: 'https://extp.in/3ITqry'
+            },
+            {
+                id: 'f13',
+                name: 'Men Solid Casual Shirt',
+                imageUrl: 'images/shirt4.jpg',
+                rating: 4.2,
+                price: '₹290/-',
+                oldPrice: '₹1999/-',
+                dealLink: 'https://extp.in/T1zKRT'
+            },
+            {
+                id: 'f14',
+                name: 'Men Casual Beige Shirt',
+                imageUrl: 'images/shirt5.jpg',
+                rating: 4.0,
+                price: '₹270/-',
+                oldPrice: '₹1899/-',
+                dealLink: 'https://extp.in/4Hqgy6'
+            },
+            {
+                id: 'f15',
+                name: 'Men Striped Casual Shirt',
+                imageUrl: 'images/shirt6.jpg',
+                rating: 3.9,
+                price: '₹237/-',
+                oldPrice: '₹999/-',
+                dealLink: 'https://extp.in/df8Spe'
+            },
+            {
+                id: 'f16',
+                name: 'Men Solid Formal Shirt',
+                imageUrl: 'images/shirt7.jpg',
+                rating: 4.0,
+                price: '₹315/-',
+                oldPrice: '₹999/-',
+                dealLink: 'https://extp.in/9UmqXp'
+            },
+            {
+                id: 'f17',
+                name: 'Men Slim Black Jeans',
+                imageUrl: 'images/pant.jpg',
+                rating: 4.0,
+                price: '₹311/-',
+                oldPrice: '₹1299/-',
+                dealLink: 'https://extp.in/r72SmK'
+            },
+            {
+                id: 'f18',
+                name: 'Men Formal Trouser',
+                imageUrl: 'images/pant1.jpg',
+                rating: 4.0,
+                price: '₹231/-',
+                oldPrice: '₹262/-',
+                dealLink: 'https://msho.in/HWLW0q'
+            },
+            {
+                id: 'f19',
+                name: 'Men Lycra Slim Fit Trouser',
+                imageUrl: 'images/pant2.jpg',
+                rating: 3.7,
+                price: '₹306/-',
+                oldPrice: '₹339/-',
+                dealLink: 'https://msho.in/FuZRpO'
+            },
+            {
+                id: 'f20',
+                name: 'Men Formal Trouser',
+                imageUrl: 'images/pant3.jpg',
+                rating: 3.9,
+                price: '₹327/-',
+                oldPrice: '₹393/-',
+                dealLink: 'https://msho.in/GEV1wJ'
+            },
+            {
+                id: 'f21',
+                name: 'Men Lycra Stylish Trouser',
+                imageUrl: 'images/pant4.jpg',
+                rating: 4.1,
+                price: '₹374/-',
+                oldPrice: '₹435/-',
+                dealLink: 'https://msho.in/UiWotQ'
+            },
+            {
+                    id: 'f22',
+                    name: 'Men Grey Slippers',
+                    imageUrl: 'images/slipper1.jpg',
+                    rating: 3.9,
+                    price: '₹219/-',
+                    oldPrice: '₹246/-',
+                    dealLink: 'https://msho.in/myUWcS'
+                },
+                {
+                    id: 'f23',
+                    name: 'Woman Slippers',
+                    imageUrl: 'images/slipper.jpg',
+                    rating: 4.0,
+                    price: '₹126/-',
+                    oldPrice: '₹699/-',
+                    dealLink: 'https://extp.in/8PKDdd'
+                },
+                {
+                    id: 'f24',
+                    name: 'Woman Flipflops and Slippers',
+                    imageUrl: 'images/slipper2.jpg',
+                    rating: 4.3,
+                    price: '₹188/-',
+                    oldPrice: '₹207/-',
+                    dealLink: 'https://msho.in/byvCvS'
+                },
+                {
+                    id: 'f25',
+                    name: 'Woman Flipflop Daily Wear',
+                    imageUrl: 'images/slipper3.jpg',
+                    rating: 3.9,
+                    price: '₹150/-',
+                    oldPrice: '₹187/-',
+                    dealLink: 'https://msho.in/gu73d2'
+                },
+                {
+                    id: 'f26',
+                    name: 'Woman Premium Flipflops',
+                    imageUrl: 'images/slipper4.jpg',
+                    rating: 4.6,
+                    price: '₹204/-',
+                    oldPrice: '₹229/-',
+                    dealLink: 'https://msho.in/lBbdhv'
+                },
+                {
+                    id: 'f27',
+                    name: 'Woman Brown Flats',
+                    imageUrl: 'images/slipper5.jpg',
+                    rating: 4.0,
+                    price: '₹158/-',
+                    oldPrice: '₹799/-',
+                    dealLink: 'https://extp.in/imfxj2'
+                },
+                {
+                    id: 'f28',
+                    name: 'Woman Black Flats',
+                    imageUrl: 'images/slipper6.jpg',
+                    rating: 4.2,
+                    price: '₹259/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/vnHafS'
+                },
+                {
+                    id: 'f29',
+                    name: 'Woman Multicolor Flats',
+                    imageUrl: 'images/slipper7.jpg',
+                    rating: 4.0,
+                    price: '₹173/-',
+                    oldPrice: '₹699/-',
+                    dealLink: 'https://extp.in/N6ZELO'
+                },
+                {
+                    id: 'f30',
+                    name: 'Men Blue Sandles',
+                    imageUrl: 'images/slipper8.jpg',
+                    rating: 3.9,
+                    price: '₹152/-',
+                    oldPrice: '₹499/-',
+                    dealLink: 'https://extp.in/Xll8z4'
+                },
+                {
+                    id: 'f31',
+                    name: 'Men Black Sandles',
+                    imageUrl: 'images/slipper9.jpg',
+                    rating: 4.0,
+                    price: '₹102/-',
+                    oldPrice: '₹499/-',
+                    dealLink: 'https://extp.in/nkF0Xx'
+                },
+                {
+                    id: 'f32',
+                    name: 'Men Sport Sandles',
+                    imageUrl: 'images/slipper10.jpg',
+                    rating: 3.9,
+                    price: '₹157/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/DKnBAo'
+                },
+                {
+                    id: 'f33',
+                    name: 'Men Olive Sandles',
+                    imageUrl: 'images/slipper11.jpg',
+                    rating: 3.9,
+                    price: '₹376/-',
+                    oldPrice: '₹1499/-',
+                    dealLink: 'https://extp.in/sxJPfG'
+                },
+                {
+                    id: 'f34',
+                    name: 'Slippers',
+                    imageUrl: 'images/slipper13.jpg',
+                    rating: 4.9,
+                    price: '₹169/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/Zlq9tA'
+                },
+                {
+                    id: 'f35',
+                    name: 'Men Black Sandles',
+                    imageUrl: 'images/slipper12.jpg',
+                    rating: 4.0,
+                    price: '₹286/-',
+                    oldPrice: '₹1299/-',
+                    dealLink: 'https://extp.in/bVxSZa'
+                },
+                {
+                    id: 'f36',
+                    name: 'Woman Brown Flats',
+                    imageUrl: 'images/sandles.jpg',
+                    rating: 4.0,
+                    price: '₹205/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/yoL8QT'
+                },
+                {
+                    id: 'f37',
+                    name: 'Men Formal Shoe',
+                    imageUrl: 'images/shoe.jpg',
+                    rating: 4.0,
+                    price: '₹371/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/mLjLKh'
+                },
+                {
+                    id: 'f38',
+                    name: 'Armado Watch Men ',
+                    imageUrl: 'images/watch3.jpg',
+                    rating: 4.0,
+                    price: '₹179/-',
+                    oldPrice: '₹1599/-',
+                    dealLink: 'https://extp.in/4FrXbl'
+                },
+                {
+                    id: 'f39',
+                    name: 'Men Analog Watch',
+                    imageUrl: 'images/watch4.jpg',
+                    rating: 3.5,
+                    price: '₹173/-',
+                    oldPrice: '₹799/-',
+                    dealLink: 'https://extp.in/Ydnw3r'
+                },
+                {
+                    id: 'f40',
+                    name: 'Premium Men Analog Watch',
+                    imageUrl: 'images/watch5.jpg',
+                    rating: 4.0,
+                    price: '₹100/-',
+                    oldPrice: '₹799/-',
+                    dealLink: 'https://extp.in/cyPNQS'
+                },
+                {
+                    id: 'f41',
+                    name: 'Premium Men Analog Watch',
+                    imageUrl: 'images/watch6.jpg',
+                    rating: 4.0,
+                    price: '₹251/-',
+                    oldPrice: '₹1499/-',
+                    dealLink: 'https://extp.in/yKwrLm'
+                },
+                {
+                    id: 'f42',
+                    name: 'Sonrisa Combo Belts',
+                    imageUrl: 'images/belt.jpg',
+                    rating: 3.9,
+                    price: '₹118/-',
+                    oldPrice: '₹144/-',
+                    dealLink: 'https://msho.in/rBzaWX'
+                },
+                {
+                    id: 'f43',
+                    name: 'Men Formal Shoe',
+                    imageUrl: 'images/shoe1.jpg',
+                    rating: 3.9,
+                    price: '₹324/-',
+                    oldPrice: '₹432/-',
+                    dealLink: 'https://msho.in/ezfMXj'
+                },
+            ],
+            groceries: [
+                {
+                    id: 'g1',
+                    name: 'Pintola HIGH Protein Peanut Butter',
+                    imageUrl: 'images/peanut.jpg',
+                    rating: 4.1,
+                    price: '₹272/-',
+                    oldPrice: '₹399/-',
+                    dealLink: 'https://msho.in/dH3saK'
+                },
+                {
+                    id: 'g2',
+                    name: 'Pintola 25g Protien Oats',
+                    imageUrl: 'images/oats.jpg',
+                    rating: 4.2,
+                    price: '₹264/-',
+                    oldPrice: '₹310/-',
+                    dealLink: 'https://extp.in/Kkt3tJ'
+                },
+                {
+                    id: 'g3',
+                    name: 'YUM YUM Pista & Cashew(300g)',
+                    imageUrl: 'images/pista.jpg',
+                    rating: 4.2,
+                    price: '₹378/-',
+                    oldPrice: '₹650/-',
+                    dealLink: 'https://extp.in/GnogZc'
+                },
+                {
+                    id: 'g4',
+                    name: 'Kitchen cleaner',
+                    imageUrl: 'images/Kitchen cleaner.jpg',
+                    rating: 3.5,
+                    price: '₹110/-',
+                    oldPrice: '₹147/-',
+                    dealLink: 'https://msho.in/0hTZBu',
+                }
+            ],
+            electronics: [
+                {
+                    id: 'e4',
+                    name: 'TWS earbuds',
+                    imageUrl: 'images/charge box.jpg',
+                    rating: 3.9,
+                    price: '₹242/-',
+                    oldPrice: '₹1999/-',
+                    dealLink: 'https://extp.in/Ww48yG'
+                },
+                {
+                    id: 'e5',
+                    name: 'TWS bluetooth headset',
+                    imageUrl: 'images/gaming buds.jpg',
+                    rating: 3.5,
+                    price: '₹320/-',
+                    oldPrice: '₹2999/-',
+                    dealLink: 'https://extp.in/l7chwN'
+                },
+                {
+                    id: 'e6',
+                    name: 'ARAHAM headset',
+                    imageUrl: 'images/gaming buds1.jpg',
+                    rating: 3.8,
+                    price: '₹234/-',
+                    oldPrice: '₹1599/-',
+                    dealLink: 'https://extp.in/Oaf4NJ'
+                },
+                {
+                    id: 'e7',
+                    name: 'AIRDROPS 191',
+                    imageUrl: 'images/airdrops 191.jpg',
+                    rating: 3.9,
+                    price: '₹264/-',
+                    oldPrice: '₹1299/-',
+                    dealLink: 'https://extp.in/xNFhLN'
+                },
+                {
+                    id: 'e8',
+                    name: 'Earpods',
+                    imageUrl: 'images/gaming headphones.jpg',
+                    rating: 4.0,
+                    price: '₹265/-',
+                    oldPrice: '₹1999/-',
+                    dealLink: 'https://extp.in/BhgKBC'
+                },
+                {
+                    id: 'e9',
+                    name: 'k1 single wireless bluetooth',
+                    imageUrl: 'images/GWALBROS.jpg',
+                    rating: 4.0,
+                    price: '₹138/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/oDFX9E'
+                },{
+                    id: 'e10',
+                    name: 'k1 wireless bluetooth pack(1)',
+                    imageUrl: 'images/k1 pack.jpg',
+                    rating: 4.0,
+                    price: '₹139/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/pBmrOe'
+                },{
+                    id: 'e11',
+                    name: 'S209 Bluetooth Mic',
+                    imageUrl: 'images/s290.jpg',
+                    rating: 3.9,
+                    price: '₹413/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/FjyIEG'
+                },{
+                    id: 'e12',
+                    name: 'T800 Ultra Smartwatch',
+                    imageUrl: 'images/t800.jpg',
+                    rating: 3.9,
+                    price: '₹369/-',
+                    oldPrice: '₹3900/-',
+                    dealLink: 'https://extp.in/GDSskW'
+                },{
+                    id: 'e13',
+                    name: 'Stainless Steel Silver Watch Ultra',
+                    imageUrl: 'images/silver.jpg',
+                    rating: 4.2,
+                    price: '₹528/-',
+                    oldPrice: '₹1299/-',
+                    dealLink: 'https://extp.in/QZojAU'
+                },{
+                    id: 'e14',
+                    name: 'PunnkFunnk Edge-Lite 1.99 " Amoled Display',
+                    imageUrl: 'images/punk.jpg',
+                    rating: 4.2,
+                    price: '₹659/-',
+                    oldPrice: '₹1999/-',
+                    dealLink: 'https://extp.in/YVDo9R'
+                },{
+                    id: 'e15',
+                    name: 'Venkat zone GEN9 GOLD ( Extra Pink Strap)',
+                    imageUrl: 'images/gold.jpg',
+                    rating: 4.2,
+                    price: '₹758/-',
+                    oldPrice: '₹4999/-',
+                    dealLink: 'https://extp.in/ZlRtCr'
+                },{
+                    id: 'e16',
+                    name: 'Gamesir Active 2 Pro Amoled Display',
+                    imageUrl: 'images/gamesir.jpg',
+                    rating: 5.0,
+                    price: '₹878/-',
+                    oldPrice: '21999/-',
+                    dealLink: 'https://extp.in/Ra7oyg'
+                },{
+                    id: 'e17',
+                    name: 'Venkat zone GEN9 GOLD v34',
+                    imageUrl: 'images/v34.jpg',
+                    rating: 4.9,
+                    price: '₹769/-',
+                    oldPrice: '₹4999/-',
+                    dealLink: 'https://extp.in/aBNIsl'
+                },{
+                    id: 'e18',
+                    name: 'MZ M412SP (PORTABLE BLUETOOTH SPEAKER)',
+                    imageUrl: 'images/mz.jpg',
+                    rating: 4.0,
+                    price: '₹253/-',
+                    oldPrice: '₹799/-',
+                    dealLink: 'https://extp.in/9nTiZl'
+                },{
+                    id: 'e19',
+                    name: 'Shakti electro world OK-6565 A 5 W',
+                    imageUrl: 'images/ortek.jpg',
+                    rating: 3.9,
+                    price: '₹434/-',
+                    oldPrice: '₹1350/-',
+                    dealLink: 'https://extp.in/1uwoMj'
+                },{
+                    id: 'e20',
+                    name: 'MZ M423SP PORTABLE HOME TV SOUNDBAR',
+                    imageUrl: 'images/mzm4.jpg',
+                    rating: 4.0,
+                    price: '₹489/-',
+                    oldPrice: '₹1599/-',
+                    dealLink: 'https://extp.in/ZgYbmU'
+                },{
+                    id: 'e21',
+                    name: ' HIFY 106-flashlight Speakers',
+                    imageUrl: 'images/hify.jpg',
+                    rating: 4.0,
+                    price: '₹388/-',
+                    oldPrice: '₹999/-',
+                    dealLink: 'https://extp.in/cFfKrY'
+                },{
+                    id: 'e22',
+                    name: 'Wireless Portable FM Bluetooth Speaker',
+                    imageUrl: 'images/cihlex.jpg',
+                    rating: 4.0,
+                    price: '₹351/-',
+                    oldPrice: '₹2999/-',
+                    dealLink: 'https://extp.in/XbQ1pX'
+                },{
+                    id: 'e23',
+                    name: 'Otoobest Dj Heavy Home Soundbar',
+                    imageUrl: 'images/otoo.jpg',
+                    rating: 4.0,
+                    price: '₹333/-',
+                    oldPrice: '₹1499/-',
+                    dealLink: 'https://extp.in/fr1gcU'
+                },{
+                    id: 'e24',
+                    name: 'Pcack of 2 Extension',
+                    imageUrl: 'images/box.jpg',
+                    rating: 3.8,
+                    price: '₹208/-',
+                    oldPrice: '₹239/-',
+                    dealLink: 'https://msho.in/kquA7s'
+                },{
+                    id: 'e25',
+                    name: '8+1 mini extension 2m',
+                    imageUrl: 'images/box1.jpg',
+                    rating: 3.9,
+                    price: '₹107/-',
+                    oldPrice: '₹137/-',
+                    dealLink: 'https://msho.in/p2NStF'
+                },{
+                    id: 'e26',
+                    name: '7 switch extension 3m',
+                    imageUrl: 'images/box2.jpg',
+                    rating: 3.8,
+                    price: '₹158/-',
+                    oldPrice: '₹181/-',
+                    dealLink: 'https://msho.in/UW3OLw'
+                },{
+                    id: 'e27',
+                    name: '5+5 extension board',
+                    imageUrl: 'images/box3.jpg',
+                    rating: 3.9,
+                    price: '₹178/-',
+                    oldPrice: '₹201/-',
+                    dealLink: 'https://msho.in/Yf1Efs'
+                },{
+                    id: 'e28',
+                    name: '8 pcs wire protecter',
+                    imageUrl: 'images/box4.jpg',
+                    rating: 4.0,
+                    price: '₹57/-',
+                    oldPrice: '₹80/-',
+                    dealLink: 'https://msho.in/4KDGTn'
+                },{
+                    id: 'e29',
+                    name: 'magnetic base earphones with pouch',
+                    imageUrl: 'images/b5.jpg',
+                    rating: 3.9,
+                    price: '₹151/-',
+                    oldPrice: '₹171/-',
+                    dealLink: 'https://msho.in/TMbM4R'
+                },{
+                    id: 'e30',
+                    name: 'wired headphones',
+                    imageUrl: 'images/b6.jpg',
+                    rating: 3.8,
+                    price: '₹130/-',
+                    oldPrice: '₹154/-',
+                    dealLink: 'https://msho.in/kJ0gEh'
+                },{
+                    id: 'e31',
+                    name: 'type-c wired phone mic',
+                    imageUrl: 'images/b7.jpg',
+                    rating: 4.0,
+                    price: '₹246/-',
+                    oldPrice: '₹270/-',
+                    dealLink: 'https://msho.in/FOYwrg'
+                },
+                    ],
+            beauty: [
+                {
+                    id: 'b1',
+                    name: 'Muuchstac Combo Face Wash Seerum',
+                    imageUrl: 'images/facewash.jpg',
+                    rating: 4.0,
+                    price: '₹189/-',
+                    oldPrice: '₹598/-',
+                    dealLink: 'https://msho.in/6WsTHC'
+                },
+                {
+                    id: 'b2',
+                    name: 'Daily Hydrating Gel Moisturizer',
+                    imageUrl: 'https://placehold.co/400x400/A78BFA/FFFFFF?text=Moisturizer',
+                    rating: 4.5,
+                    price: '$18.00',
+                    oldPrice: '$25.00',
+                    dealLink: 'https://example.com/deal/beauty-2'
+                },
+                {
+                    id: 'b3',
+                    name: 'Nivea body lotion',
+                    imageUrl: 'images/Nivea cream.jpg',
+                    rating: 4.4,
+                    price: '₹250/-',
+                    oldPrice: '₹520/-',
+                    dealLink: 'https://ajiio.co/UUrgS0'
+                }
+            ],
+            stationery: [
+                {
+                    id: 's1',
+                    name: 'Smooth-Ink Gel Pen Set (12 colors)',
+                    imageUrl: 'https://placehold.co/400x400/22D3EE/FFFFFF?text=Pens',
+                    rating: 4.9,
+                    price: '$14.99',
+                    oldPrice: '$22.00',
+                    dealLink: 'https://example.com/deal/stationery-1'
+                },
+                {
+                    id: 's2',
+                    name: 'Linen Hardcover Dotted Journal A5',
+                    imageUrl: 'https://placehold.co/400x400/34D399/FFFFFF?text=Journal',
+                    rating: 4.7,
+                    price: '$12.50',
+                    oldPrice: '$18.00',
+                    dealLink: 'https://example.com/deal/stationery-2'
+                }
+            ]
+        };
+
+        // --- HELPER FUNCTIONS ---
+
+        /**
+         * Generates the HTML for the star rating
+         * @param {number} rating - The product rating (e.g., 4.5)
+         * @returns {string} - HTML string for the stars
+         */
+        function generateStarRating(rating) {
+            let starsHtml = '';
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (halfStar ? 1 : 0);
+
+            // Full stars (text-amber-400 for a richer yellow/gold)
+            for (let i = 0; i < fullStars; i++) {
+                starsHtml += `<svg class="w-4 h-4 text-amber-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>`;
+            }
+            
+            // Half star
+            if (halfStar) {
+                starsHtml += `<svg class="w-4 h-4 text-amber-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" clip-rule="evenodd" /><path d="M10 15.27l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292V15.27z" /></svg>`;
+            }
+
+            // Empty stars
+            for (let i = 0; i < emptyStars; i++) {
+                starsHtml += `<svg class="w-4 h-4 text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>`;
+            }
+
+            return starsHtml;
+        }
+
+        /**
+         * Creates the HTML for a single product card
+         * @param {object} product - The product data object
+         * @returns {string} - HTML string for the product card
+         */
+        function createProductCard(product) {
+            // Calculate discount for the badge
+            const priceNum = parseFloat(product.price.replace('₹', '','/-'));
+            const oldPriceNum = parseFloat(product.oldPrice.replace('₹','', '/-'));
+            const discount = Math.round(((oldPriceNum - priceNum) / oldPriceNum) * 100);
+
+            return `
+                <div class="product-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col hover:shadow-2xl hover:translate-y-[-2px]">
+                    <!-- Image and Discount Badge -->
+                    <a href="${product.dealLink}" target="_blank" rel="noopener noreferrer" class="block relative">
+                        <img src="${product.imageUrl}" alt="${product.name}" class="h-56 w-full object-cover">
+                        
+                        <!-- Discount Badge (Attention grabber) -->
+                        <span class="absolute top-3 right-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg transform rotate-3">
+                            ${discount}% OFF!
+                        </span>
+                    </a>
+                    
+                    <!-- Card Content -->
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="text-xl font-semibold text-gray-900 truncate mb-2" title="${product.name}">${product.name}</h3>
+                        
+                        <!-- Rating -->
+                        <div class="flex items-center mb-4">
+                            <div class="flex mr-2">
+                                ${generateStarRating(product.rating)}
+                            </div>
+                            <span class="text-gray-600 text-sm font-medium">(${product.rating})</span>
+                        </div>
+                        
+                        <!-- Price and Button -->
+                        <div class="flex items-center justify-between mt-auto pt-2">
+                            <div class="flex flex-col">
+                                <span class="text-3xl font-extrabold text-red-600 tracking-tight">${product.price}</span>
+                                <span class="text-sm text-gray-500 line-through">${product.oldPrice}</span>
+                            </div>
+                            <a href="${product.dealLink}" target="_blank" rel="noopener noreferrer" class="bg-teal-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-teal-700 transition duration-150 transform hover:scale-105 shadow-md">
+                                Grab Deal
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        /**
+         * Loads all deals into their respective panels
+         */
+        function loadDeals() {
+            const panels = {
+                fashion: document.getElementById('fashion-deals'),
+                groceries: document.getElementById('groceries-deals'),
+                electronics: document.getElementById('electronics-deals'),
+                beauty: document.getElementById('beauty-deals'),
+                stationery: document.getElementById('stationery-deals')
+            };
+            
+            for (const category in mockDeals) {
+                panels[category].innerHTML = mockDeals[category].map(createProductCard).join('');
+            }
+        }
+
+        /**
+         * Sets up the tab switching functionality for both desktop and mobile
+         */
+        function setupTabs() {
+            const allTabs = document.querySelectorAll('.nav-tab, .nav-tab-mobile');
+            const desktopTabs = document.querySelectorAll('.nav-tab');
+            const mobileTabs = document.querySelectorAll('.nav-tab-mobile');
+            const panels = document.querySelectorAll('.deal-panel');
+            const dealsTitle = document.getElementById('deals-title');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            allTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetTab = tab.dataset.tab;
+
+                    // Update desktop tab styles
+                    desktopTabs.forEach(t => {
+                        t.classList.remove('active-tab');
+                        t.classList.add('text-gray-700', 'hover:bg-gray-200');
+                        if (t.dataset.tab === targetTab) {
+                            t.classList.add('active-tab');
+                            t.classList.remove('text-gray-700', 'hover:bg-gray-200');
+                        }
+                    });
+
+                    // Update mobile tab styles
+                    mobileTabs.forEach(t => {
+                        t.classList.remove('active-tab-mobile');
+                        t.classList.add('text-gray-700', 'hover:bg-gray-100');
+                        if (t.dataset.tab === targetTab) {
+                            t.classList.add('active-tab-mobile');
+                            t.classList.remove('text-gray-700', 'hover:bg-gray-100');
+                        }
+                    });
+
+                    // Show the correct panel with fade animation
+                    panels.forEach(panel => {
+                        panel.style.opacity = 0; // Set opacity to 0 immediately for hiding/start of fade
+                        if (panel.id === `${targetTab}-deals`) {
+                            panel.classList.remove('hidden');
+                            setTimeout(() => {
+                                panel.style.opacity = 1; // Fade in
+                            }, 50); 
+                        } else {
+                            // Delay adding 'hidden' slightly longer than transition time to ensure smooth hide
+                            setTimeout(() => {
+                                panel.classList.add('hidden');
+                            }, 400); 
+                        }
+                    });
+                    
+                    // Update main title
+                    const tabText = tab.textContent;
+                    dealsTitle.textContent = `Today's Hottest ${tabText} Deals`;
+
+                    // If a mobile tab was clicked, close the mobile menu
+                    if (tab.classList.contains('nav-tab-mobile')) {
+                        mobileMenu.classList.add('hidden');
+                        document.getElementById('hamburger-icon').classList.remove('hidden');
+                        document.getElementById('close-icon').classList.add('hidden');
+                        document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+            
+            // Click the first tab ('fashion') by default on page load
+            desktopTabs[0].click();
+        }
+
+        /**
+         * Sets up the mobile menu toggle
+         */
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            btn.addEventListener('click', () => {
+                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !isExpanded);
+                menu.classList.toggle('hidden');
+                hamburgerIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+        }
+
+        // --- INITIALIZATION ---
+        // Run the functions when the page content has loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDeals();
+            setupTabs();
+            setupMobileMenu();
+        });
+
+    </script>
+
+</body>
+</html>
